@@ -7,7 +7,9 @@ function App() {
 
   return (
     <>
-      
+      <div>
+        <h1>I am the main page here to set the routes </h1>
+      </div>
     </>
   )
 }

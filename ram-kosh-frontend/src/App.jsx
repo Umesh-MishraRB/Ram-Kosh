@@ -1,15 +1,21 @@
 import { useState } from 'react'
-
+import Landing from "./pages/Landing"
+import { BrowserRouter, Routes, Route } from "react-router";
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+
 
   return (
     <>
-      <div>
-        <h1>I am the main page here to set the routes </h1>
-      </div>
+      <BrowserRouter>
+        <div className='bg-[#f5f0eb] min-h-screen w-full'>
+          <Routes>
+            <Route path="/" element={<Landing />} />
+          </Routes>
+        </div>
+      </BrowserRouter>
+
     </>
   )
 }

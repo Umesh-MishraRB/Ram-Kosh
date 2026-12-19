@@ -1,0 +1,14 @@
+Useeffect()
+
+
+
+Why It Worked Without useEffect (and Broke With It)
+
+1. Without useEffect (navigate inside onClick):
+	• You clicked LOGIN → navigate('/home') ran once.
+	• /home loaded and mounted a fresh Navbar with logsim = false.
+	• Because there was no useEffect, the new Navbar stayed on /home—it just forgot logsim was true (so the button still showed LOGIN).
+2. With useEffect (navigate inside useEffect):
+	• You clicked LOGIN → useEffect ran navigate('/home').
+	• /home mounted a fresh Navbar where logsim reset to false.
+	• Because useEffect always runs on mount, the new Navbar immediately saw logsim === false and ran navigate('/')—sending you right back to /.

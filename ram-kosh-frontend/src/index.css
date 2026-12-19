@@ -1,3 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* .text-shadow {
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+} */
+.text-shadow {
+    text-shadow:2px 2px 4px rgba(0, 0, 0, 0.5);
+}

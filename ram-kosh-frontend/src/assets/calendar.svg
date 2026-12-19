@@ -1,0 +1,9 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true" role="img"
+     class="iconify iconify--ph w-12 h-12 text-primary-800 mb-6 group-hover:scale-110 transition-transform"
+     width="1em" height="1em"
+     viewBox="0 0 256 256">
+  <path fill="#932a07"
+    d="M208 40h-24V24a8 8 0 0 0-16 0v16H88V24a8 8 0 0 0-16 0v16H48a16 16 0 0 0-16 16v152a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16zm0 168H48V88h160v120zM48 72V56h24v8a8 8 0 0 0 16 0v-8h80v8a8 8 0 0 0 16 0v-8h24v16H48zm32 40h24v24H80zm48 0h24v24h-24zm48 0h24v24h-24zM80 152h24v24H80zm48 0h24v24h-24z"/>
+</svg>

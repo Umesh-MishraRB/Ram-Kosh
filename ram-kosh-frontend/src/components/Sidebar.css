@@ -1,0 +1,153 @@
+/* Change this to match your Navbar's real height */
+:root {
+  --navbar-height: 64px;
+  --sidebar-width: 84px;
+}
+
+/* ---------- Sidebar (desktop: always visible) ---------- */
+.sidebar {
+  position: fixed;
+  top: var(--navbar-height);
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-width);
+  padding: 16px 8px;
+  z-index: 30;
+
+  background: rgba(255, 255, 255, 0.12);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-right: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sidebar-item:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.sidebar-item:focus-visible,
+.sidebar-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.sidebar-item.is-active {
+  background: rgba(128, 128, 128, 0.28);
+}
+
+.sidebar-label {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Hidden on desktop */
+.sidebar-toggle,
+.sidebar-backdrop {
+  display: none;
+}
+
+/* Push page content right of the fixed sidebar on desktop */
+.category-content {
+  margin-left: var(--sidebar-width);
+  padding: 16px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .category-content {
+    margin-left: 0;
+  }
+
+  /* Arrow button below the navbar */
+  .sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: calc(var(--navbar-height) + 8px);
+    left: 8px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    z-index: 31;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .sidebar-toggle svg {
+    transition: transform 0.2s ease;
+  }
+
+  .sidebar-toggle.is-open svg {
+    transform: rotate(180deg);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 29;
+    background: transparent;
+  }
+
+  /* Floating, rounded, slides in from the left */
+  .sidebar {
+    top: calc(var(--navbar-height) + 52px);
+    bottom: auto;
+    left: 8px;
+    width: 76px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+
+    transform: translateX(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.22s ease;
+  }
+
+  .sidebar.is-open {
+    transform: translateX(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-toggle svg,
+  .sidebar-item {
+    transition: none;
+  }
+}
